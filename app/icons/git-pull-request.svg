@@ -1,0 +1,10 @@
+<!-- IconMCP | Copyright (c) 2026 UI8 | SPDX-License-Identifier: MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" color="#000000">
+  <g>
+    <circle cx="4.25" cy="4" r="1.75"/>
+    <circle cx="11.75" cy="12" r="1.75"/>
+    <line x1="4.25" y1="5.75" x2="4.25" y2="14"/>
+    <path d="M8 4 L9.875 4 C10.911 4 11.75 4.839 11.75 5.875 L11.75 10.25"/>
+    <path d="M10 2 L8 4 L10 6"/>
+  </g>
+</svg>

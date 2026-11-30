@@ -1,5 +1,5 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 cd "$(dirname "$0")"
-source ./clt-env.sh
-swift test "${TEST_FLAGS[@]}" "$@"
+./script/nsh check app
+./script/nsh test app "$@"

@@ -1,0 +1,29 @@
+#!/bin/bash
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+version=0.7.2
+if command -v nsh >/dev/null && [[ "$(nsh --version)" == "nsh $version "* ]]; then
+    runtime_dir=$(dirname "$(realpath "$(command -v nsh)")")/../runtime
+    if [[ -x "${NSH_RUNTIME:-$runtime_dir}/macos/nsh-macos-app" ]]; then
+        export NSH_RUNTIME="${NSH_RUNTIME:-$runtime_dir}"
+        exec nsh "$@"
+    fi
+fi
+cache="$root/.build/nsh-cli/$version"
+if [ ! -x "$cache/nsh/bin/nsh" ]; then
+    case "$(uname -m)" in
+        arm64) arch=arm64; digest=cac434767b137f0ba98e4bf609bcffa3daaa87f858c0036235a4be4a36986a42 ;;
+        x86_64) arch=x86_64; digest=b90c0d60e28cf48576b0bd39f0273755288ab3b30dde7373bfa373247534796b ;;
+        *) echo "Unsupported macOS architecture" >&2; exit 1 ;;
+    esac
+    mkdir -p "$cache"
+    staging=$(mktemp -d "$cache/download.XXXXXXXX")
+    trap 'rm -rf "$staging"' EXIT
+    curl -fL --retry 2 "https://github.com/longbridge/nsh/releases/download/v$version/nsh-macos-$arch.tar.gz" -o "$staging/archive"
+    (cd "$staging" && echo "$digest  archive" | shasum -a 256 -c - && tar -xzf archive)
+    if [ ! -x "$cache/nsh/bin/nsh" ]; then mv "$staging/nsh" "$cache/"; fi
+    rm -rf "$staging"
+    trap - EXIT
+fi
+export NSH_RUNTIME="${NSH_RUNTIME:-$cache/nsh/runtime}"
+exec "$cache/nsh/bin/nsh" "$@"

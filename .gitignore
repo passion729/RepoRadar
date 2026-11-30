@@ -5,3 +5,5 @@
 # Installed agent skills are third-party; restore them from skills-lock.json with `npx skills`.
 .agents/
 .claude/
+.nsh/
+app/target/
