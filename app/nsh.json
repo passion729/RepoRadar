@@ -1,0 +1,72 @@
+{
+  "name": "RepoRadar",
+  "id": "com.reporadar.app",
+  "version": "2.2.5",
+  "entry": "App.tsx",
+  "appearance": "system",
+  "window": {
+    "title": "RepoRadar",
+    "minSize": {
+      "width": 960,
+      "height": 520
+    },
+    "defaultSize": {
+      "width": 1250,
+      "height": 790
+    },
+    "restoreBounds": true
+  },
+  "updater": {
+    "github": "passion729/RepoRadar"
+  },
+  "capabilities": {
+    "windows": true,
+    "application": true,
+    "notifications": true,
+    "clipboard": true,
+    "statusBar": true,
+    "openUrl": {
+      "schemes": ["https", "http"]
+    },
+    "network": {
+      "http": [
+        {
+          "host": "api.github.com",
+          "methods": ["GET", "PATCH", "PUT", "POST", "DELETE"],
+          "schemes": ["https"]
+        },
+        {
+          "host": "github.com",
+          "pathPrefix": "/login/",
+          "methods": ["POST"],
+          "schemes": ["https"]
+        },
+        {
+          "host": "*.blob.core.windows.net",
+          "methods": ["GET"],
+          "schemes": ["https"]
+        },
+        {
+          "host": "*.githubusercontent.com",
+          "methods": ["GET"],
+          "schemes": ["https"]
+        },
+        {
+          "host": "*.actions.githubusercontent.com",
+          "methods": ["GET"],
+          "schemes": ["https"]
+        }
+      ]
+    },
+    "process": {
+      "execute": [
+        "/usr/bin/security",
+        "/usr/bin/defaults",
+        "/usr/bin/atsutil",
+        "/opt/homebrew/bin/gh",
+        "/usr/local/bin/gh",
+        "gh"
+      ]
+    }
+  }
+}
